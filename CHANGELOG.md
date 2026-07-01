@@ -1,6 +1,18 @@
 # Changelog
 
 
+<a name="v1.1.0"></a>
+## [v1.1.0](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws/compare/v1.0.1-fix-add-chglog-config.9...v1.1.0) (2026-05-26)
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([a3f83c3](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws/commit/a3f83c3ef6208f44428345c7bcbd9a8a05bd401d))
+
+### Maintenance
+
+- add .chglog configuration for changelog generation ([#2](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws/issues/2)) ([5a99460](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws/commit/5a994601152ee972612ae642b0775524922103c3))
+
+
 <a name="v1.0.1-fix-add-chglog-config.9"></a>
 ## [v1.0.1-fix-add-chglog-config.9](https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws/compare/v1.0.0...v1.0.1-fix-add-chglog-config.9) (2026-05-26)
 
