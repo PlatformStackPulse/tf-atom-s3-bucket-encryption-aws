@@ -5,6 +5,8 @@
 
 ---
 
+Terraform atom that configures default server-side encryption (SSE-KMS / SSE-KMS:DSSE / AES256) for an existing S3 bucket, with S3 Bucket Key enabled by default to reduce KMS API costs.
+
 ## Purpose
 
 Configures default server-side encryption for an S3 bucket. Supports AWS-managed KMS keys, customer-managed KMS keys, and AES-256 encryption. Bucket Key is enabled by default to reduce KMS API costs.
@@ -48,14 +50,17 @@ Configures default server-side encryption for an S3 bucket. Supports AWS-managed
 
 ```hcl
 module "bucket_encryption" {
-  source = "github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git?ref=v1.0.0"
 
-  context   = module.this.context
+  # tf-label context (namespace / stage / name / tags ...)
+  context = module.this.context
+
+  # Required: the bucket to configure encryption for
   bucket_id = module.bucket.bucket_id
 
   # Defaults: aws:kms with bucket key enabled
-  # sse_algorithm     = "aws:kms"
-  # kms_master_key_id = null  # Uses aws/s3 managed key
+  # sse_algorithm      = "aws:kms"
+  # kms_master_key_id  = null  # Uses aws/s3 managed key; set to a CMK ARN for customer-managed
   # bucket_key_enabled = true
 }
 ```
@@ -122,3 +127,24 @@ module "bucket_encryption" {
 | <a name="output_id"></a> [id](#output\_id) | ID of the encryption configuration |
 | <a name="output_sse_algorithm"></a> [sse\_algorithm](#output\_sse\_algorithm) | The encryption algorithm in use |
 <!-- END_TF_DOCS -->
+
+## Tests
+
+Unit tests live in [`tests/unit/`](tests/unit/) and run against a **mocked AWS provider** — no
+credentials and no network access are required. They assert only on values that are known at
+plan time (tf-label id elements, input pass-throughs, and resource counts), covering:
+
+- the encryption configuration is planned exactly once when the module is enabled;
+- the `sse_algorithm` default (`aws:kms`) and the `AES256` override reach the resource rule;
+- `bucket_id` is passed through to the resource unchanged;
+- the disabled path (`enabled = false`) creates no resources and returns a null `id`.
+
+```bash
+make test-unit
+# or directly:
+terraform init -backend=false
+terraform test -test-directory=tests/unit
+```
+
+Integration tests (when present under `tests/integration/`) run against real AWS and require
+credentials: `make test-integration`.
