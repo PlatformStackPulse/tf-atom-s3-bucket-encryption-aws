@@ -56,7 +56,7 @@ Configures default server-side encryption for an S3 bucket. Supports AWS-managed
 
 ```hcl
 module "bucket_encryption" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-s3-bucket-encryption-aws.git?ref=v1.1.0"
 
   # tf-label context (namespace / stage / name / tags ...)
   context = module.this.context
